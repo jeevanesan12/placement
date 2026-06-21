@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Placement Portal Dashboard - A professional placement tracking and preparation interface for students, recruiters, and administrators. Built for Full Stack Development Laboratory (23IT721).">
+    <title>Smart Placement Portal - Professional Dashboard</title>
+    <!-- Google Fonts: Plus Jakarta Sans for UI, JetBrains Mono for modular descriptions -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation (Mandatory sections 1, 2) -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="logo-container">
+                    <img src="assets/logo.png" alt="Smart Placement Portal Logo" class="app-logo" id="appLogo">
+                    <div class="logo-text">
+                        <h1 class="app-name" id="appName">PlacementPortal</h1>
+                        <span class="tagline">Empowering Careers</span>
+                    </div>
+                </div>
+                
+                <!-- Student Details Badge (Required in Header) -->
+                <div class="student-badge">
+                    <div class="badge-title"><i class="fa-solid fa-graduation-cap"></i> Student Developer</div>
+                    <div class="student-name">John Doe</div>
+                    <div class="student-reg">Reg No: 950123104001</div>
+                </div>
+            </header>
+
+            <!-- Navigation Bar (Required Section 2) -->
+            <nav class="navigation-bar" id="mainNavBar">
+                <ul>
+                    <li>
+                        <a href="#home" class="nav-link active" id="navHome" onclick="switchTab(event, 'home')">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#dashboard" class="nav-link" id="navDashboard" onclick="switchTab(event, 'dashboard')">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#services" class="nav-link" id="navServices" onclick="switchTab(event, 'services')">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>Services</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#reports" class="nav-link" id="navReports" onclick="switchTab(event, 'reports')">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#about" class="nav-link" id="navAbout" onclick="switchTab(event, 'about')">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="nav-link" id="navContact" onclick="switchTab(event, 'contact')">
+                            <i class="fa-solid fa-address-book"></i>
+                            <span>Contact</span>
+                        </a>
+                    </li>
+                    <li class="nav-logout-item">
+                        <a href="#logout" class="nav-link" id="navLogout" onclick="switchTab(event, 'logout')">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Dashboard Bar -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 class="section-title" id="currentSectionTitle">Home Overview</h2>
+                </div>
+                <div class="header-right">
+                    <!-- Latest Updates Banner (Required Section 7) -->
+                    <div class="ticker-container">
+                        <span class="ticker-label"><i class="fa-solid fa-bullhorn animate-bounce"></i> Updates</span>
+                        <marquee class="updates-marquee" behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                            ⚡ Off-Campus Drive: Google India hiring Software Engineers (Batch 2026). Registrations close tomorrow! | 
+                            🚀 Zoho campus placement drive scheduled for next Monday. Prepare your profiles! | 
+                            🏆 Congratulations to 15 students selected at Microsoft Development Centre! | 
+                            💡 New placement training classes on Advanced Data Structures start from June 24th.
+                        </marquee>
+                    </div>
+                    
+                    <div class="user-avatar" onclick="switchTab(null, 'logout')">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&q=80" alt="Student Profile Avatar" class="profile-avatar">
+                        <div class="avatar-status"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Container with CSS Transitions -->
+            <div class="content-body">
+
+                <!-- SECTION 1: HOME (Required Section 3 Welcome, Section 5 Features) -->
+                <section id="home" class="content-section active">
+                    <div class="hero-card">
+                        <div class="hero-content">
+                            <h3 class="welcome-msg" id="welcomeMsg">Welcome back, John Doe! 👋</h3>
+                            <p class="hero-desc">Your ultimate companion to navigate and succeed in campus recruitment drives. Build your profile, monitor schedules, track interviews, and launch your professional career.</p>
+                            <button class="btn btn-primary" onclick="switchTab(null, 'dashboard')">Go to Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="hero-visual">
+                            <i class="fa-solid fa-cubes-stacked floating-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col">
+                        <!-- Project Description Card -->
+                        <div class="glass-card welcome-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+                                <h4>About Smart Placement Portal</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>The <strong>Smart Placement Portal</strong> is a centralized corporate relationship and recruitment management platform designed to automate and streamline training & placement cells in educational institutions.</p>
+                                <p>It bridges communication barriers between training placement officers, graduating students, and prospective corporate recruiters, ensuring transparent workflow, instant interview notifications, and detailed analytics dashboards.</p>
+                            </div>
+                        </div>
+
+                        <!-- Vision & Mission Card -->
+                        <div class="glass-card vision-mission-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                                <h4>Our Vision & Mission</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="vision-box">
+                                    <h5><i class="fa-solid fa-eye text-indigo"></i> Vision</h5>
+                                    <p>To foster an intelligent ecosystem connecting global industries with top-tier student talents, empowering every student to acquire and secure their dream career path.</p>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="mission-box">
+                                    <h5><i class="fa-solid fa-bullseye text-teal"></i> Mission</h5>
+                                    <p>To deliver advanced diagnostic insights, skills assessments, and placement automation tools that enhance student employability and optimize recruiter efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features Section (Required Section 5) -->
+                    <div class="glass-card features-card margin-top-lg">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <h4>Key Platform Features</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-intro">Here are the advanced capabilities built into the Smart Placement Portal to accelerate student and admin productivity:</p>
+                            <ul class="features-list" id="featuresList">
+                                <li>
+                                    <i class="fa-solid fa-bolt feature-bullet-icon"></i>
+                                    <div>
+                                        <strong>AI Resume Analyzer & Parser:</strong> Automatically scores resumes, extracts skills, and suggests real-time improvements matching target job descriptions.
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-chart-line feature-bullet-icon"></i>
+                                    <div>
+                                        <strong>Intelligent Job Fitment Matcher:</strong> Recommends active placement drives based on student CGPA, coding profile scores, and core specializations.
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-calendar-days feature-bullet-icon"></i>
+                                    <div>
+                                        <strong>Automated Drive Scheduler:</strong> Keeps tracks of coding rounds, technical interviews, and HR discussions dynamically synced to calendars.
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-message feature-bullet-icon"></i>
+                                    <div>
+                                        <strong>Direct TPO-Recruiter Channels:</strong> Direct messaging channel for scheduling drives, resolving queries, and managing interview schedules.
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-clock-rotate-left feature-bullet-icon"></i>
+                                    <div>
+                                        <strong>Real-Time Performance Logs:</strong> Complete visual roadmap mapping current status, feedback loops, and interview results.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: DASHBOARD (Required Section 4 Stats, Section 9 Table) -->
+                <section id="dashboard" class="content-section">
+                    <!-- Dashboard Statistics Row (Required Section 4) -->
+                    <div class="stats-grid">
+                        <div class="stat-card" id="statTotalUsers">
+                            <div class="stat-info">
+                                <span class="stat-title">Total Users</span>
+                                <h3 class="stat-value">2,840</h3>
+                                <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +12% this month</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-indigo-light">
+                                <i class="fa-solid fa-users text-indigo"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="statActiveUsers">
+                            <div class="stat-info">
+                                <span class="stat-title">Active Users</span>
+                                <h3 class="stat-value">1,420</h3>
+                                <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +8% online now</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-teal-light">
+                                <i class="fa-solid fa-user-check text-teal"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="statRevenue">
+                            <div class="stat-info">
+                                <span class="stat-title">Premium Revenue</span>
+                                <h3 class="stat-value">$14,820</h3>
+                                <span class="stat-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% growth</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-emerald-light">
+                                <i class="fa-solid fa-dollar-sign text-emerald"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="statTransactions">
+                            <div class="stat-info">
+                                <span class="stat-title">Transactions</span>
+                                <h3 class="stat-value">912</h3>
+                                <span class="stat-trend trend-down"><i class="fa-solid fa-arrow-trend-down"></i> -2.1% error rate</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-orange-light">
+                                <i class="fa-solid fa-receipt text-orange"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="statNotifications">
+                            <div class="stat-info">
+                                <span class="stat-title">Notifications</span>
+                                <h3 class="stat-value">42</h3>
+                                <span class="stat-trend trend-neutral"><i class="fa-solid fa-info-circle"></i> 5 critical notices</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-rose-light">
+                                <i class="fa-solid fa-bell text-rose"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="statPendingTasks">
+                            <div class="stat-info">
+                                <span class="stat-title">Pending Tasks</span>
+                                <h3 class="stat-value">7</h3>
+                                <span class="stat-trend trend-warning"><i class="fa-solid fa-clock"></i> Action required</span>
+                            </div>
+                            <div class="stat-icon-wrapper bg-violet-light">
+                                <i class="fa-solid fa-list-check text-violet"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application Modules Table (Required Section 9) -->
+                    <div class="glass-card margin-top-lg">
+                        <div class="card-header header-with-action">
+                            <div class="header-left-title">
+                                <div class="card-icon"><i class="fa-solid fa-table-columns"></i></div>
+                                <h4>Portal Core Modules Registry</h4>
+                            </div>
+                            <button class="btn btn-sm btn-secondary" onclick="alert('Module synchronization triggered!')"><i class="fa-solid fa-arrows-rotate"></i> Sync Registry</button>
+                        </div>
+                        <div class="card-body no-padding table-responsive">
+                            <table class="data-table" id="modulesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Module ID</th>
+                                        <th>Module Name</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                        <th>Access Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="code-badge">MOD-STD-01</span></td>
+                                        <td><strong>Student Profile & Resume Hub</strong></td>
+                                        <td>Allows students to build semantic resumes, link GitHub/LeetCode portfolios, and parse documents with AI.</td>
+                                        <td><span class="status-pill active-pill">Active</span></td>
+                                        <td>Student, TPO</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-badge">MOD-REC-02</span></td>
+                                        <td><strong>Recruiter Placement Cell Console</strong></td>
+                                        <td>Provides job postings workspace, student filtration filters, interview scheduler, and offer management dashboards.</td>
+                                        <td><span class="status-pill active-pill">Active</span></td>
+                                        <td>Recruiter, TPO</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-badge">MOD-TPO-03</span></td>
+                                        <td><strong>TPO Analytics & Automation</strong></td>
+                                        <td>Super-admin view featuring eligibility shortlists, automated email blasts, statistics export, and calendar management.</td>
+                                        <td><span class="status-pill active-pill">Active</span></td>
+                                        <td>TPO Admin</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-badge">MOD-INT-04</span></td>
+                                        <td><strong>Virtual Interview & Code Arena</strong></td>
+                                        <td>Live editor with compiler supporting 15+ programming languages, integrated audio/video calls, and AI evaluation report.</td>
+                                        <td><span class="status-pill maintenance-pill">Maintenance</span></td>
+                                        <td>All Roles</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-badge">MOD-REP-05</span></td>
+                                        <td><strong>Reporting & Audit Trails</strong></td>
+                                        <td>Generates PDF spreadsheets detailing placement percentage, historical packages, and recruiter feedbacks.</td>
+                                        <td><span class="status-pill active-pill">Active</span></td>
+                                        <td>TPO Admin, Dean</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: SERVICES (Required Section 6 Services) -->
+                <section id="services" class="content-section">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                            <h4>Services Provided by Smart Placement Cell</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-intro">We provide structural and professional development services to guide students from foundational preparation to ultimate corporate on-boarding.</p>
+                            
+                            <ol class="services-list" id="servicesList">
+                                <li>
+                                    <div class="service-item-content">
+                                        <h5 class="service-name">Professional Profile Assessment</h5>
+                                        <p class="service-text">Evaluation of current skills, portfolio audits, coding platform reviews, and establishing milestone tracking maps.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="service-item-content">
+                                        <h5 class="service-name">One-on-One Mock Technical Interviews</h5>
+                                        <p class="service-text">Live mocks conducted by industry experts from FAANG and Tier-1 product organizations, with customized code feedback logs.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="service-item-content">
+                                        <h5 class="service-name">Aptitude & Soft Skills Bootcamps</h5>
+                                        <p class="service-text">Rigorous daily practice sessions containing logical reasoning, quantitative analysis, verbal ability, and group discussions.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="service-item-content">
+                                        <h5 class="service-name">Direct Recruiter Matching & Referrals</h5>
+                                        <p class="service-text">Fast-tracking eligible candidates directly to hiring managers, bypassing preliminary portal filtering steps.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="service-item-content">
+                                        <h5 class="service-name">Salary Negotiation & Offer Analysis</h5>
+                                        <p class="service-text">Guiding placed candidates in understanding complex corporate benefits structure, stock options, and base payouts.</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: REPORTS (Mock metrics and visual graphs using pure CSS) -->
+                <section id="reports" class="content-section">
+                    <div class="grid-2-col">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                                <h4>Recruitment Statistics (2026 Batch)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="small-text margin-bottom-md">Real-time stats indicating percentage placement across departments.</p>
+                                
+                                <div class="chart-bar-wrapper">
+                                    <span class="chart-bar-label">Information Technology (94%)</span>
+                                    <div class="chart-bar-track">
+                                        <div class="chart-bar-fill bg-teal" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <span class="chart-bar-label">Computer Science & Eng (92%)</span>
+                                    <div class="chart-bar-track">
+                                        <div class="chart-bar-fill bg-indigo" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <span class="chart-bar-label">Electronics & Comm Eng (85%)</span>
+                                    <div class="chart-bar-track">
+                                        <div class="chart-bar-fill bg-violet" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <span class="chart-bar-label">Electrical & Electronics (76%)</span>
+                                    <div class="chart-bar-track">
+                                        <div class="chart-bar-fill bg-orange" style="width: 76%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-circle-dollar-to-slot"></i></div>
+                                <h4>Annual Salary Packages (LPA INR)</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul class="reports-bullet-list">
+                                    <li>
+                                        <i class="fa-solid fa-trophy text-gold"></i>
+                                        <div>
+                                            <strong>Highest CTC:</strong> 48.2 LPA (awarded to 2 students at Uber India Office)
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-star text-indigo"></i>
+                                        <div>
+                                            <strong>Average CTC:</strong> 8.6 LPA (overall institutional baseline)
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-shield text-teal"></i>
+                                        <div>
+                                            <strong>Median CTC:</strong> 7.2 LPA
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="alert-box alert-success margin-top-md">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Goal Achieved: Reached 90%+ institutional placement threshold 1 month ahead of schedule!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: ABOUT -->
+                <section id="about" class="content-section">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fa-solid fa-circle-info"></i></div>
+                            <h4>About This Interface Design</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>This application was developed as a single-page interactive administrative dashboard for the Smart Placement Portal. It is structured entirely using **Semantic HTML5 Elements** as outlined in the course requirements, and styled using modern, advanced **Vanilla CSS3** featuring CSS variables, flexbox and grid layouts, absolute and relative alignment, and dynamic UI state triggers.</p>
+                            
+                            <h5 class="margin-top-md">Course Alignment Details:</h5>
+                            <table class="mini-details-table">
+                                <tr>
+                                    <td><strong>Course:</strong></td>
+                                    <td>23IT721 – Full Stack Development Laboratory</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Assignment:</strong></td>
+                                    <td>Assignment - 1: Professional Dashboard Webpage using Basic HTML Tags and Elements</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Target Deployment:</strong></td>
+                                    <td>GitHub Repository & Vercel Web Deployment Cloud</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: CONTACT & REGISTRATION (Required Section 8 Registration, Section 10 Contact) -->
+                <section id="contact" class="content-section">
+                    <div class="grid-2-col">
+                        <!-- Registration Form (Required Section 8) -->
+                        <div class="glass-card registration-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-user-plus"></i></div>
+                                <h4>New Candidate Registration</h4>
+                            </div>
+                            <div class="card-body">
+                                <form id="registrationForm" onsubmit="handleRegistration(event)">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="regName">Full Name <span class="required">*</span></label>
+                                            <input type="text" id="regName" name="name" placeholder="John Doe" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regEmail">Email Address <span class="required">*</span></label>
+                                            <input type="email" id="regEmail" name="email" placeholder="john.doe@example.com" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regPhone">Phone Number <span class="required">*</span></label>
+                                            <input type="tel" id="regPhone" name="phone" placeholder="9876543210" pattern="[0-9]{10}" title="Ten digit mobile number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regPassword">Password <span class="required">*</span></label>
+                                            <input type="password" id="regPassword" name="password" placeholder="••••••••" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Gender <span class="required">*</span></label>
+                                            <div class="radio-group">
+                                                <label class="radio-label">
+                                                    <input type="radio" name="gender" value="male" required> Male
+                                                </label>
+                                                <label class="radio-label">
+                                                    <input type="radio" name="gender" value="female"> Female
+                                                </label>
+                                                <label class="radio-label">
+                                                    <input type="radio" name="gender" value="other"> Other
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regDob">Date of Birth <span class="required">*</span></label>
+                                            <input type="date" id="regDob" name="dob" required>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label for="regAddress">Postal Address <span class="required">*</span></label>
+                                            <textarea id="regAddress" name="address" rows="3" placeholder="Door No, Street Name, City, Pincode" required></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="reset" class="btn btn-secondary" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset Form</button>
+                                        <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fa-solid fa-paper-plane"></i> Register Profile</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information (Required Section 10) -->
+                        <div class="glass-card contact-info-card">
+                            <div class="card-header">
+                                <div class="card-icon"><i class="fa-solid fa-address-book"></i></div>
+                                <h4>Contact Information</h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="margin-bottom-lg text-secondary">Have queries regarding placement schedules or company shortlists? Reach out directly to our helpdesk or placement coordinators.</p>
+                                
+                                <div class="contact-details-list">
+                                    <div class="contact-detail-item">
+                                        <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                                        <div class="detail-content">
+                                            <span class="detail-label">Email Support</span>
+                                            <a href="mailto:placements@placementportal.edu" class="detail-value">placements@placementportal.edu</a>
+                                        </div>
+                                    </div>
+                                    <div class="contact-detail-item">
+                                        <div class="detail-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                                        <div class="detail-content">
+                                            <span class="detail-label">Phone Support</span>
+                                            <a href="tel:+914422334455" class="detail-value">+91 (44) 2233-4455 (Ext: 104)</a>
+                                        </div>
+                                    </div>
+                                    <div class="contact-detail-item">
+                                        <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div class="detail-content">
+                                            <span class="detail-label">Main Office</span>
+                                            <p class="detail-value">Training & Placement Cell, Academic Block C, Institute Campus, Chennai, Tamil Nadu, 600001.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="divider margin-top-lg"></div>
+
+                                <!-- Social Media Links -->
+                                <h5 class="margin-top-md">Social Placement Channels:</h5>
+                                <div class="social-links-container">
+                                    <a href="https://linkedin.com" target="_blank" class="social-icon-link linkedin-link" title="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="https://github.com" target="_blank" class="social-icon-link github-link" title="GitHub Portal Codebase"><i class="fa-brands fa-github"></i></a>
+                                    <a href="https://twitter.com" target="_blank" class="social-icon-link twitter-link" title="Twitter Recruitment Alerts"><i class="fa-brands fa-x-twitter"></i></a>
+                                    <a href="https://youtube.com" target="_blank" class="social-icon-link youtube-link" title="Placement Training Playlist"><i class="fa-brands fa-youtube"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: LOGOUT -->
+                <section id="logout" class="content-section">
+                    <div class="logout-screen">
+                        <div class="logout-card">
+                            <i class="fa-solid fa-right-from-bracket logout-big-icon"></i>
+                            <h4>Logged Out Successfully</h4>
+                            <p>You have been safely signed out of the Smart Placement Portal admin dashboard session. All cache and token profiles have been cleared.</p>
+                            <button class="btn btn-primary margin-top-md" onclick="loginSimulation()"><i class="fa-solid fa-rotate-left"></i> Re-login Session</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer Section (Required Section 11) -->
+            <footer class="footer">
+                <div class="footer-left">
+                    <span>&copy; 2026 Smart Placement Portal. All Rights Reserved.</span>
+                </div>
+                <div class="footer-right">
+                    <span>Designed & Developed by <strong>John Doe</strong> (Reg No: 950123104001)</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
